@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>電気緊急出場 図上訓練 タイム計測</title>
+<title>電力緊急出場 図上訓練 タイム計測</title>
 <style>
   :root {
     --bg-color: #f4f6f9;
@@ -50,29 +50,36 @@
     margin-bottom: 4px;
   }
   .status-box {
-    padding: 14px 10px;
+    height: 62px;
+    padding: 8px 10px;
     border-radius: 8px;
     font-weight: bold;
-    font-size: 16px;
-    text-align: center;
-    background: #e6e6e6;
-    color: #000;
-    transition: background-color 0.2s;
-  }
-  .address-box {
-    padding: 16px 12px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 18px;
-    background: #fffae6;
-    border: 2px solid #e0d6b3;
-    color: #787878;
-    min-height: 64px;
+    font-size: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    line-height: 1.4;
+    line-height: 1.3;
+    background: #e6e6e6;
+    color: #000;
+    transition: background-color 0.2s;
+    overflow: hidden;
+  }
+  .address-box {
+    height: 76px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    background: #fffae6;
+    border: 2px solid #e0d6b3;
+    color: #787878;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.35;
+    overflow: hidden;
   }
   .address-active {
     color: #b40000;
@@ -80,17 +87,17 @@
   }
   .timer-display {
     text-align: center;
-    font-size: 36px;
+    font-size: 38px;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
-    margin: 12px 0;
+    margin: 10px 0;
     color: #222;
   }
   .main-btn {
     width: 100%;
-    min-height: 96px;
-    padding: 24px 14px;
-    font-size: 22px;
+    height: 120px;
+    padding: 16px 14px;
+    font-size: 23px;
     font-weight: bold;
     color: #fff;
     background-color: #0070c0;
@@ -100,6 +107,10 @@
     box-shadow: 0 5px 12px rgba(0,0,0,0.18);
     margin-bottom: 14px;
     touch-action: manipulation;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     line-height: 1.35;
   }
   .main-btn:active {
@@ -112,8 +123,8 @@
     gap: 10px;
   }
   .sub-btn {
-    min-height: 54px;
-    padding: 12px 4px;
+    height: 58px;
+    padding: 8px 4px;
     font-size: 13px;
     font-weight: bold;
     color: #fff;
@@ -252,11 +263,11 @@
           <th>回数</th>
           <th>実施日時</th>
           <th>出題所在</th>
-          <th>PHASE1：指令番地特定</th>
-          <th>PHASE2：水利選定</th>
-          <th>PHASE3：距離・隊形</th>
-          <th>PHASE4：他隊部署位置（風位風速）</th>
-          <th>PHASE5：交通危険個所</th>
+          <th>１段階:指令番地特定</th>
+          <th>２段階:水利選定</th>
+          <th>３段階:距離・隊形</th>
+          <th>４段階:他隊部署位置（風位風速）</th>
+          <th>５段階:交通危険個所</th>
           <th>累計(秒)</th>
         </tr>
       </thead>
@@ -270,14 +281,14 @@
 </div>
 
 <div id="chartTab" class="tab-content card">
-  <div style="font-size:14px; font-weight:bold; text-align:center; margin-bottom:6px;">図上訓練 フェーズ別所要時間推移（秒）</div>
+  <div style="font-size:14px; font-weight:bold; text-align:center; margin-bottom:6px;">図上訓練 段階別所要時間推移（秒）</div>
   <canvas id="chartCanvas"></canvas>
   <div class="legend">
-    <div class="legend-item"><span class="legend-color" style="background:#4f81bd;"></span>PHASE1：指令番地特定</div>
-    <div class="legend-item"><span class="legend-color" style="background:#9bbb59;"></span>PHASE2：水利選定</div>
-    <div class="legend-item"><span class="legend-color" style="background:#f79646;"></span>PHASE3：距離・隊形</div>
-    <div class="legend-item"><span class="legend-color" style="background:#8064a2;"></span>PHASE4：他隊部署位置（風位風速）</div>
-    <div class="legend-item"><span class="legend-color" style="background:#c0504d;"></span>PHASE5：交通危険個所</div>
+    <div class="legend-item"><span class="legend-color" style="background:#4f81bd;"></span>１段階:指令番地特定</div>
+    <div class="legend-item"><span class="legend-color" style="background:#9bbb59;"></span>２段階:水利選定</div>
+    <div class="legend-item"><span class="legend-color" style="background:#f79646;"></span>３段階:距離・隊形</div>
+    <div class="legend-item"><span class="legend-color" style="background:#8064a2;"></span>４段階:他隊部署位置（風位風速）</div>
+    <div class="legend-item"><span class="legend-color" style="background:#c0504d;"></span>５段階:交通危険個所</div>
   </div>
 </div>
 <script>
@@ -308,13 +319,13 @@ const AREAS = [
 const PHASE_COLORS = ["#e6e6e6", "#4f81bd", "#9bbb59", "#f79646", "#8064a2", "#c0504d"];
 const PHASE_LABELS = [
   "",
-  "PHASE1：指令番地特定",
-  "PHASE2：水利選定",
-  "PHASE3：距離・隊形",
-  "PHASE4：他隊部署位置（風位風速）",
-  "PHASE5：交通危険個所"
+  "１段階:指令番地特定",
+  "２段階:水利選定",
+  "３段階:距離・隊形",
+  "４段階:他隊部署位置（風位風速）",
+  "５段階:交通危険個所"
 ];
-const STORAGE_KEY = "emergency_drill_records_v2";
+const STORAGE_KEY = "emergency_drill_records_v3";
 
 let currentPhase = 0;
 let startTime = 0;
@@ -348,7 +359,7 @@ function generateRandomAddress() {
 function speakAddressTwice(speechText) {
   if (!speechText || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const uttr = new SpeechSynthesisUtterance(`訓練、${speechText}出火、${speechText}出火、終わり。`);
+  const uttr = new SpeechSynthesisUtterance(`訓練、${speechText}出火。${speechText}出火、終わり。`);
   uttr.lang = "ja-JP";
   uttr.rate = 1.05;
   window.speechSynthesis.speak(uttr);
@@ -398,7 +409,7 @@ function nextStep() {
       id: records.length + 1,
       datetime: formatDateTime(new Date()),
       address: dispAddr,
-      laps:new Array(5).fill(0),
+      laps: new Array(5).fill(0),
       total: 0
     };
 
@@ -589,7 +600,7 @@ function switchTab(tabId, btn) {
 
 function exportCSV() {
   if (records.length === 0) return alert("出力するデータがありません。");
-  let csv = "\uFEFF試行回数,実施日時,出題所在,PHASE1：指令番地特定,PHASE2：水利選定,PHASE3：距離・隊形,PHASE4：他隊部署位置（風位風速）,PHASE5：交通危険個所,累計時間(秒)\n";
+  let csv = "\uFEFF試行回数,実施日時,出題所在,１段階:指令番地特定,２段階:水利選定,３段階:距離・隊形,４段階:他隊部署位置（風位風速）,５段階:交通危険個所,累計時間(秒)\n";
   records.forEach(r => {
     csv += `第${r.id}回,${r.datetime},${r.address},${r.laps.join(",")},${r.total}\n`;
   });
